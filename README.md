@@ -8,7 +8,10 @@
 | --- | --- | --- |
 | ![Red dots show the first part of the boss's next shot](docs/media/warning.jpg) | ![Slingshot aiming with the angle and power readout](docs/media/aim.jpg) | ![Victory sheet with coins spent and the Bot Beater medal](docs/media/result.jpg) |
 
-![The whole arena in landscape](docs/media/landscape.jpg)
+![The whole arena in landscape, with the boss's warning shot drawn in red](docs/media/landscape.jpg)
+
+| ![Today's boss card in the Reddit feed](docs/media/card.jpg) | ![Aiming at Sergeant Swamp in landscape](docs/media/aim-wide.jpg) | ![A shell lands on the boss](docs/media/hit.jpg) |
+| --- | --- | --- |
 
 ## How to play
 
