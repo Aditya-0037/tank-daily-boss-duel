@@ -2,7 +2,7 @@
 
 **A new tank boss on Reddit every day. Before every round it shows you what it is about to fire. Beat it while spending fewer coins than everyone else.**
 
-[Devvit app](https://developers.reddit.com/apps/tank-daily-boss-duel) · [Source](https://github.com/Aditya-0037/tank-daily-boss-duel)
+[Play on Reddit](https://www.reddit.com/r/tank_daily_boss_d_dev/comments/1yfxe44/tank_daily_boss_duel_8_sergeant_swamp/) · [Subreddit](https://www.reddit.com/r/tank_daily_boss_d_dev/) · [Devvit app](https://developers.reddit.com/apps/tank-daily-boss-duel) · [Source](https://github.com/Aditya-0037/tank-daily-boss-duel)
 
 | The boss's warning | Pull back to aim | Your score |
 | --- | --- | --- |
