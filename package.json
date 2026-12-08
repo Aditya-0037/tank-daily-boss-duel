@@ -1,0 +1,36 @@
+{
+  "name": "tank-daily-boss-duel",
+  "description": "A new tank boss on Reddit every day: see its next shot, beat it, spend the fewest coins.",
+  "version": "1.0.0",
+  "license": "BSD-3-Clause",
+  "author": "Aditya Upadhyay",
+  "repository": "github:Aditya-0037/tank-daily-boss-duel",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
+    "test": "node --test test/*.test.mjs",
+    "dev": "node scripts/serve.mjs",
+    "login": "npx --yes devvit@0.15.6 login",
+    "deploy": "npm run build && npx --yes devvit@0.15.6 upload",
+    "playtest": "npm run build && npx --yes devvit@0.15.6 playtest"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource/lilita-one": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

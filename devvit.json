@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "tank-daily-boss-duel",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": { "entry": "splash.html", "height": "regular" },
+      "game": { "entry": "index.html" },
+      "friend": { "entry": "friend.html" }
+    }
+  },
+  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "permissions": {
+    "redis": true,
+    "realtime": true,
+    "reddit": { "enable": true, "scope": "user" }
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-post": { "endpoint": "/internal/scheduler/daily-post", "cron": "5 0 * * *" }
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Post today's Tank Daily Boss Duel",
+        "description": "Posts today's boss. New editions then post themselves each day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-today"
+      }
+    ]
+  }
+}
