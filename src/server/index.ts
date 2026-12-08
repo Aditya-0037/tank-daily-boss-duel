@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { context, createServer, getServerPort, realtime, reddit, redis } from '@devvit/web/server';
+import { context, createServer, getServerPort, realtime, reddit, redis, scheduler } from '@devvit/web/server';
 import { editionByNumber, editionFor } from '../engine/scenarios.ts';
 import { roomAct, roomCreate, roomGet, roomJoin } from './rooms.ts';
 import { attempt, board, buy, card, chooseSkin, HttpError, init, replayOf, share, type Deps, type Store } from './service.ts';
@@ -21,6 +21,12 @@ function deps(): Deps {
       if (context.subredditName) await reddit.setUserFlair({ subredditName: context.subredditName, username, text });
     },
   };
+}
+
+/** Posts each new edition at 00:05 UTC: one cron job per install, replaced on every upgrade. */
+async function scheduleDailyPost(): Promise<{ id: string }> {
+  for (const job of await scheduler.listJobs()) if (job.name === 'daily-post') await scheduler.cancelJob(job.id);
+  return { id: await scheduler.runJob({ name: 'daily-post', cron: '5 0 * * *' }) };
 }
 
 /** Creates today's post (once per subreddit per day) with the boss taunting from a pinned comment. */
@@ -91,6 +97,7 @@ async function route(request: IncomingMessage): Promise<unknown> {
     return { navigateTo: `https://www.reddit.com/comments/${id.slice(3)}` };
   }
   if (method === 'POST' && path === '/internal/scheduler/daily-post') return { id: await createDailyPost() };
+  if (method === 'POST' && path === '/internal/triggers/schedule') return scheduleDailyPost();
   throw new HttpError(404, 'Not found');
 }
 
