@@ -7,18 +7,20 @@
   "repository": "github:Aditya-0037/tank-daily-boss-duel",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "npm run typecheck && node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
     "test": "node --test test/*.test.mjs",
     "dev": "node scripts/serve.mjs",
-    "login": "npx --yes devvit@0.15.6 login",
-    "deploy": "npm run build && npx --yes devvit@0.15.6 upload",
-    "playtest": "npm run build && npx --yes devvit@0.15.6 playtest"
+    "login": "npx --yes devvit@0.15.7 login",
+    "deploy": "npm run build && npx --yes devvit@0.15.7 upload",
+    "playtest": "npm run build && npx --yes devvit@0.15.7 playtest"
   },
   "dependencies": {
-    "@devvit/web": "0.15.6",
+    "@devvit/web": "0.15.7",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
