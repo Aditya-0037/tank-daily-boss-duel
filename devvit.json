@@ -20,15 +20,11 @@
       "daily-post": { "endpoint": "/internal/scheduler/daily-post" }
     }
   },
-  "triggers": {
-    "onAppInstall": "/internal/triggers/schedule",
-    "onAppUpgrade": "/internal/triggers/schedule"
-  },
   "menu": {
     "items": [
       {
         "label": "Post today's Tank Daily Boss Duel",
-        "description": "Posts today's boss. New editions then post themselves each day.",
+        "description": "Posts today's boss and starts the daily posts.",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-today"

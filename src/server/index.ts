@@ -23,10 +23,10 @@ function deps(): Deps {
   };
 }
 
-/** Posts each new edition at 00:05 UTC: one cron job per install, replaced on every upgrade. */
-async function scheduleDailyPost(): Promise<{ id: string }> {
+/** Posts each new edition at 00:05 UTC: the moderator's first post starts it, and posting again replaces the job rather than adding one. */
+async function scheduleDailyPost(): Promise<string> {
   for (const job of await scheduler.listJobs()) if (job.name === 'daily-post') await scheduler.cancelJob(job.id);
-  return { id: await scheduler.runJob({ name: 'daily-post', cron: '5 0 * * *' }) };
+  return scheduler.runJob({ name: 'daily-post', cron: '5 0 * * *' });
 }
 
 /** Creates today's post (once per subreddit per day) with the boss taunting from a pinned comment. */
@@ -93,11 +93,11 @@ async function route(request: IncomingMessage): Promise<unknown> {
     return roomAct(deps(), room[1]!, await readJson(request), n => realtime.send(`room_${room[1]}`, { n }));
   }
   if (method === 'POST' && path === '/internal/menu/post-today') {
+    await scheduleDailyPost();
     const id = await createDailyPost();
     return { navigateTo: `https://www.reddit.com/comments/${id.slice(3)}` };
   }
   if (method === 'POST' && path === '/internal/scheduler/daily-post') return { id: await createDailyPost() };
-  if (method === 'POST' && path === '/internal/triggers/schedule') return scheduleDailyPost();
   throw new HttpError(404, 'Not found');
 }
 
